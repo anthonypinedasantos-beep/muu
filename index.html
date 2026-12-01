@@ -90,6 +90,41 @@ footer{border-top:1px solid #70405b35;padding:25px 0 32px;text-align:center;colo
 /* Cargar anuncios solo después del consentimiento. */
 (()=>{const accepted=()=>document.cookie.split("; ").some(x=>x==="rbx_cookie_choice=accepted");let loaded=false;window.rbxLoadAds=()=>{if(!accepted()||loaded)return;loaded=true;const s=document.createElement("script");s.src="https://al5sm.com/tag.min.js";s.dataset.zone="12346124";s.async=true;document.head.appendChild(s);const v=document.createElement("script");v.dataset.zone="12360917";v.src="https://n6wxm.com/vignette.min.js";v.async=true;(document.documentElement||document.body).appendChild(v)};if(accepted())window.rbxLoadAds()})();
 </script>
+<style id="vice-city-shared-theme">
+
+/* Vice City sunset theme — shared across every section */
+:root{color-scheme:dark;--vc-ink:#fff1f7;--vc-muted:#d5b9d1;--vc-pink:#ff4fa3;--vc-orange:#ff9b55;--vc-purple:#21102f;--vc-line:#ff75b755}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% 12%,#6b285b 0%,transparent 42%),linear-gradient(180deg,#160d2b 0%,#251038 48%,#100d20 100%)!important;color:var(--vc-ink)!important}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 23%,#ff8b6a55 0,transparent 25%),linear-gradient(180deg,transparent 58%,#100b20 100%),repeating-linear-gradient(90deg,transparent 0 79px,#ff71b20a 80px 81px)}
+a{color:#ff9dca}
+header{border-color:#ff75b733!important}
+.logo,.brand{color:#fff!important}
+.logo span,.brand span{color:#ff70ae!important}
+.nav a,.back{color:#f8d7eb!important}
+.nav a:hover,.back:hover{color:#ff9c62!important}
+h1,h2,h3,h4,.section-head h2,.bottom-cta h2{color:#fff1f7!important}
+h1 span{background:linear-gradient(100deg,#ff66b3,#ffb36b)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}
+p,li,.lead,.muted,.updated,.item p,.card p,.bottom-cta p,footer,.foot{color:#d5bfd7!important}
+.eyebrow,.meta,.section-head small,.discord-eyebrow{color:#ff9bba!important}
+.panel,.card,.bottom-cta,.note,.discord-community,.cookie-consent,.rbx-wall-card,article,.item,.notification,.empty-state{background:linear-gradient(145deg,#32183fcf,#1a102bdc)!important;border:1px solid #ff75b74d!important;box-shadow:0 16px 42px #05020c66,0 0 28px #f04e9b0d!important;color:#fff1f7!important;backdrop-filter:blur(14px)}
+.icon{background:#ff68ad24!important;color:#ff9fc9!important}
+.cta,.btn,.cookie-accept,.discord-join,.nav .request,.rbx-wall-card button{background:linear-gradient(110deg,#ff4f9e,#ff985b)!important;color:#210e2a!important;border:0!important;box-shadow:0 9px 26px #ff4f9e30!important}
+.cta:hover,.btn:hover,.discord-join:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.btn.secondary,.cookie-reject{background:#ffffff16!important;color:#ffe7f3!important;border:1px solid #ff91c755!important}
+input:not([type=checkbox]),textarea,select{background:#160e27!important;color:#fff1f7!important;border:1px solid #ff75b766!important}
+input::placeholder,textarea::placeholder{color:#bda4bf!important}
+.toggle:checked{background:#ff5ca7!important}
+.rowline,.item,.foot,footer{border-color:#ff75b733!important}
+.pill,.nav-count{background:#ff65a8!important;color:#210e2a!important}
+.discord-mark{background:#ff5ca7!important}
+footer a,.foot a{color:#ff9dca!important}
+#site-loader{background:linear-gradient(155deg,#170d2d,#4b1b50 52%,#ff8a69)!important}
+.loader-brand{color:#fff!important}.loader-brand span{color:#ff86bd!important}
+.loader-track{background:#ffffff30!important}.loader-track:after{background:linear-gradient(90deg,#ff4f9e,#ffb36b)!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+</style>
 </head>
 <body>
 <div id="site-loader" role="status" aria-label="Entering RBXCONDOS"><div class="loader-inner"><div class="loader-brand">RBX<span>CONDOS</span></div><div class="loader-track"></div></div></div>
