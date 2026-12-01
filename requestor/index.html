@@ -130,6 +130,78 @@ h2{font:700 clamp(23px,4vw,30px)/1.2 "Space Grotesk",sans-serif;margin:7px 0 4px
 .discord-float svg{width:23px;height:23px;flex:0 0 23px}
 @media(max-width:520px){.discord-float{right:14px;bottom:14px;padding:13px 16px;font-size:13px!important}}
 .nav-count{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 5px;border-radius:99px;background:#70476d;color:#fff;font-size:10px;line-height:1}@media(max-width:700px){.nav a[href="/settings/"],.nav a[href="/updates/"],.nav a[href="/notifications/"]{display:none}}
+
+/* Vice City sunset redesign */
+:root{color-scheme:dark;--bg:#100d27;--panel:#17142e;--panel2:#211632;--line:#fa658a;--muted:#d0a4bc;--text:#fff0df;--purple:#ff4f91;--purple2:#38204f;--cyan:#5ee7e5;--coral:#ff9a54}
+html,body{background:#100d27!important;color:#fff0df}
+html{background:linear-gradient(180deg,#21153e 0%,#6a2857 25%,#ef654f 54%,#ffb15e 72%,#15132d 100%)!important}
+body{min-height:100svh;background:linear-gradient(180deg,#17132f 0%,#40204d 23%,#a83d5d 46%,#ff8154 66%,#17132f 100%)!important;background-attachment:fixed!important;color:#fff0df!important}
+body:before{z-index:0!important;background:radial-gradient(ellipse at 50% 43%,#ffd88c88 0,transparent 34%),linear-gradient(90deg,#09081788,transparent 30%,transparent 70%,#09081788)!important}
+.shell{position:relative;z-index:1}
+.topbar{border-color:#ff8b9b55}
+.logo{color:#fff1e6}.logo span{color:#ff6e9d}
+.top-right{display:none!important}
+.hero{position:relative;isolation:isolate;min-height:calc(100svh - 78px);padding:clamp(54px,9vh,110px) 0 170px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hero:before{content:"";position:absolute;z-index:-2;left:50%;top:12%;transform:translateX(-50%);width:min(390px,75vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff0b8 0%,#ffc36d 32%,#ff815c 57%,#ff5890 70%,transparent 71%);box-shadow:0 0 90px 30px #ff8a6c66}
+.hero:after{content:"";position:absolute;z-index:-1;left:-4%;right:-4%;bottom:0;height:clamp(190px,32vh,310px);background:
+linear-gradient(180deg,transparent 0 45%,#151126 45% 100%),
+linear-gradient(90deg,transparent 0 2%,#17132b 2% 7%,transparent 7% 9%,#21142e 9% 15%,transparent 15% 17%,#151126 17% 23%,transparent 23% 25%,#21142e 25% 31%,transparent 31% 33%,#17132b 33% 39%,transparent 39% 42%,#21142e 42% 48%,transparent 48% 51%,#17132b 51% 58%,transparent 58% 60%,#21142e 60% 66%,transparent 66% 69%,#17132b 69% 76%,transparent 76% 79%,#21142e 79% 86%,transparent 86% 89%,#17132b 89% 96%,transparent 96%),
+linear-gradient(180deg,transparent 0 68%,#0e1023 68% 100%);
+background-size:100% 100%;filter:drop-shadow(0 -8px 18px #ff6a8b33);pointer-events:none}
+.hero-inner{position:relative;z-index:2;max-width:780px;margin:auto}
+.eyebrow{color:#ffd2ae;letter-spacing:3px;text-shadow:0 0 18px #ff7896}.eyebrow:before,.eyebrow:after{background:#ff7996}
+h1{font:700 clamp(46px,8vw,88px)/.95 "Space Grotesk",sans-serif;letter-spacing:-4px;color:#fff4e9;text-shadow:0 4px 28px #130d2d88;margin:20px 0 14px}
+h1 span{background:linear-gradient(100deg,#fff1c8,#ff9a74 48%,#ff4e9b 85%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 5px 22px #ff4d8c55)}
+.intro{color:#f7d1d2;max-width:560px;font-size:15px;text-shadow:0 2px 14px #120d2b}
+.turnstile-wrap{margin:20px auto 0;filter:drop-shadow(0 4px 18px #100a2888)}
+.turnstile-note{color:#f6c2d0}
+.cta-row{margin-top:22px}
+.generate{min-width:230px;padding:18px 34px;border:1px solid #ffc0c9;background:linear-gradient(110deg,#ff4e91,#ff795d 58%,#ffb45e);color:#230f2e;border-radius:999px;font:800 14px "DM Sans",sans-serif;letter-spacing:1.2px;text-transform:uppercase;box-shadow:0 0 18px #ff4e9170,0 12px 40px #090719aa,inset 0 1px #fff9;transition:transform .25s,box-shadow .25s,filter .25s}
+.generate:hover{transform:translateY(-4px) scale(1.035);filter:brightness(1.1);box-shadow:0 0 32px #ff4e91aa,0 18px 48px #090719bb}
+.generate:disabled{opacity:.55;color:#321b35}
+.generate svg{width:17px;height:17px}
+.subnote{color:#f7c5c6;font-size:10px;letter-spacing:1.4px;text-transform:uppercase}
+.result-area{position:relative;z-index:3;max-width:760px;padding-bottom:38px}
+.message{border-color:#ff7198;background:#21132eeF;color:#ffe8df}
+.message.error{background:#421c36;color:#ffdce3}
+.result{border:1px solid #ff6b95;background:linear-gradient(145deg,#211632f5,#311832f5);box-shadow:0 24px 80px #080718aa}
+.cover{background:linear-gradient(120deg,#49224e,#ff665f 58%,#ffba68)}
+.cover:after{background:linear-gradient(transparent,#211632)}
+.cover-label{background:#20112dcc;border-color:#ff9bb5;color:#fff}
+.content{color:#fff0df}h2{color:#fff0df}.kicker,.key-label{color:#ff9db7}.creator{color:#d6b0c5}
+.stat,.library-item{background:#ffffff0b;border-color:#ffffff22}.stat strong,.library-meta strong{color:#fff0df}.stat span,.library-meta span{color:#d5a9bd}
+.stat.highlight strong{color:#69e8df}
+.play{background:linear-gradient(110deg,#ff4e91,#ff8a58);color:#24102d}.details,.library-actions button,.library-actions a{background:#ffffff0c;border-color:#ff759a;color:#ffe8e5}
+.key-card,.library-panel,.info-card{background:#211632dd;border-color:#ffffff2b}
+.key-value,.library-heading h2,.info-card h3{color:#fff0df}
+.copy-key,.library-tab[aria-selected=true]{background:#ff5794;border-color:#ff5794;color:#21102d}
+.library-tab{background:#ffffff0b;border-color:#ff759a;color:#ffe8e5}
+.library-empty{color:#d6b0c5;border-color:#ff759a}
+.section-title{color:#ffb2bd}
+.discord-community{background:#1b1530e8!important;border-color:#ff7c9b!important;color:#fff0df!important}
+.discord-copy h2{color:#fff0df}.discord-copy p,.discord-stats span{color:#d5b1c6}
+.discord-float{display:none!important}
+.footer{border-color:#ff8b9b55;color:#d4a9bf}.footer strong{color:#ff79a2}
+#site-loader{background:linear-gradient(155deg,#21153e,#a83d5d 60%,#ffb15e)!important}
+.loader-brand{color:#fff0df}.loader-brand span{color:#ff77a2}
+.loader-track{background:#fff3}.loader-track:after{background:linear-gradient(90deg,#ff4e91,#ffc16a)}
+/* Decorative palm silhouettes, skyline glow, helicopter and sports car */
+.vc-scene{position:absolute;z-index:1;inset:0;pointer-events:none;overflow:hidden}
+.vc-sun-glow{position:absolute;left:50%;top:17%;width:min(34vw,340px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fff4c4 0 23%,#ffbf72 24% 43%,#ff6d79 44% 60%,transparent 61%);opacity:.82;filter:blur(.5px)}
+.vc-palm{position:absolute;bottom:15%;width:150px;height:230px;opacity:.88;filter:drop-shadow(0 0 12px #100b26)}
+.vc-palm:before{content:"";position:absolute;left:48%;bottom:0;width:8px;height:190px;background:linear-gradient(90deg,#090b1d,#24203a);border-radius:100% 0 0 0;transform:rotate(8deg);transform-origin:bottom}
+.vc-palm:after{content:"";position:absolute;left:50%;top:0;width:135px;height:95px;transform:translateX(-50%);background:repeating-conic-gradient(from 258deg at 50% 100%,#080b1b 0deg 7deg,transparent 8deg 25deg);clip-path:polygon(48% 100%,0 0,42% 48%,22% 0,49% 45%,56% 0,57% 51%,88% 0,66% 65%,100% 22%,62% 100%);border-radius:50%}
+.vc-palm.left{left:-22px;transform:scale(1.08) rotate(-8deg)}
+.vc-palm.right{right:-22px;transform:scale(.88) rotate(9deg)}
+.vc-heli{position:absolute;right:18%;top:24%;width:90px;height:30px;opacity:.72;filter:drop-shadow(0 0 8px #170e2b)}
+.vc-heli:before{content:"";position:absolute;left:17px;top:10px;width:50px;height:13px;border-radius:55% 40% 35% 45%;background:#151126;clip-path:polygon(0 40%,20% 0,76% 0,100% 55%,70% 100%,20% 90%)}
+.vc-heli:after{content:"";position:absolute;left:3px;top:3px;width:82px;height:2px;background:#151126;box-shadow:39px -4px 0 -0.5px #151126,63px 17px 0 -0.5px #151126}
+.vc-car{position:absolute;z-index:2;bottom:8%;left:50%;width:220px;height:54px;transform:translateX(-50%);border-radius:65% 35% 15% 15%;background:linear-gradient(180deg,#ff7392,#9b285e 55%,#28132e 57%);box-shadow:0 0 28px #ff477c66,0 17px 28px #080718aa}
+.vc-car:before{content:"";position:absolute;left:48px;top:-23px;width:125px;height:37px;border-radius:65% 55% 0 0;background:linear-gradient(145deg,#ffb26f,#e94c81 72%);clip-path:polygon(20% 0,77% 0,100% 100%,0 100%)}
+.vc-car:after{content:"";position:absolute;left:27px;bottom:-9px;width:36px;height:20px;border:5px solid #0a0a19;border-radius:50%;background:#55506a;box-shadow:130px 0 0 -5px #55506a,130px 0 0 0 #090a19}
+@media(max-width:600px){.hero{min-height:calc(100svh - 68px);padding:58px 0 150px}.vc-palm{transform:scale(.58)!important;transform-origin:bottom}.vc-palm.left{left:-55px}.vc-palm.right{right:-55px}.vc-heli{right:9%;top:18%;transform:scale(.7)}.vc-car{bottom:7%;transform:translateX(-50%) scale(.75)}h1{letter-spacing:-2.5px}.intro{font-size:13px}.generate{width:auto;min-width:215px}.turnstile-wrap{transform:scale(.9)}}
+@media(prefers-reduced-motion:reduce){.generate{transition:none}}
+
 </style>
 
 <script>
@@ -149,15 +221,16 @@ h2{font:700 clamp(23px,4vw,30px)/1.2 "Space Grotesk",sans-serif;margin:7px 0 4px
 </header>
 <main class="shell">
   <section class="hero">
-    <div class="eyebrow">RBXCONDOS TOOL</div>
-    <h1>Condo<br><span>Requestor.</span></h1>
-    <p class="intro">Generate a random experience from the RBXCONDOS community. Each result is checked for a maximum server capacity of 3 players.</p>
+    <div class="vc-scene" aria-hidden="true"><div class="vc-sun-glow"></div><div class="vc-palm left"></div><div class="vc-palm right"></div><div class="vc-heli"></div><div class="vc-car"></div></div>
+    <div class="eyebrow">RBXCONDOS PRESENTS · THE CITY IS YOURS</div>
+    <h1>CHASE THE<br><span>NEON SUNSET.</span></h1>
+    <p class="intro">Your next Roblox experience is one click away. Drop into the city, discover something new, and let the night begin.</p>
     <div class="turnstile-wrap"><div id="turnstile-widget"></div></div>
     <div class="turnstile-note" id="turnstile-note">Verify that you are human to generate a game.</div>
     <div class="cta-row">
       <button class="generate" id="generate" type="button" disabled>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>
-        <span id="buttonText">Generate Condo Game</span>
+        <span id="buttonText">Generate Game</span>
       </button>
     </div>
     <div class="subnote">No Linkvertise · Direct Roblox access · 3-player server limit</div>
@@ -341,7 +414,7 @@ button.addEventListener("click",async()=>{
   }finally{
     if(window.turnstile&&turnstileWidgetId!==null)window.turnstile.reset(turnstileWidgetId);
     button.disabled=true;
-    buttonText.textContent="Generate Condo Game";
+    buttonText.textContent="Generate Game";
   }
 });
 </script>
