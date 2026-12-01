@@ -21,6 +21,41 @@ footer{border-top:1px solid #70405b35;padding:24px 0 30px;text-align:center;colo
 </script><script>
 (()=>{const accepted=()=>document.cookie.split("; ").some(x=>x==="rbx_cookie_choice=accepted");let loaded=false;window.rbxLoadAds=()=>{if(!accepted()||loaded)return;loaded=true;const monetag=document.createElement("script");monetag.dataset.zone="12346028";monetag.src="https://nap5k.com/tag.min.js";monetag.async=true;document.head.appendChild(monetag);const multitag=document.createElement("script");multitag.src="https://quge5.com/88/tag.min.js";multitag.dataset.zone="315337";multitag.async=true;multitag.dataset.cfasync="false";document.head.appendChild(multitag);const onclick=document.createElement("script");onclick.dataset.zone="12346124";onclick.src="https://al5sm.com/tag.min.js";onclick.async=true;(document.body||document.documentElement).appendChild(onclick)};if(accepted())window.rbxLoadAds()})();
 </script>
+<style id="vice-city-shared-theme">
+
+/* Vice City sunset theme — shared across every section */
+:root{color-scheme:dark;--vc-ink:#fff1f7;--vc-muted:#d5b9d1;--vc-pink:#ff4fa3;--vc-orange:#ff9b55;--vc-purple:#21102f;--vc-line:#ff75b755}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% 12%,#6b285b 0%,transparent 42%),linear-gradient(180deg,#160d2b 0%,#251038 48%,#100d20 100%)!important;color:var(--vc-ink)!important}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 23%,#ff8b6a55 0,transparent 25%),linear-gradient(180deg,transparent 58%,#100b20 100%),repeating-linear-gradient(90deg,transparent 0 79px,#ff71b20a 80px 81px)}
+a{color:#ff9dca}
+header{border-color:#ff75b733!important}
+.logo,.brand{color:#fff!important}
+.logo span,.brand span{color:#ff70ae!important}
+.nav a,.back{color:#f8d7eb!important}
+.nav a:hover,.back:hover{color:#ff9c62!important}
+h1,h2,h3,h4,.section-head h2,.bottom-cta h2{color:#fff1f7!important}
+h1 span{background:linear-gradient(100deg,#ff66b3,#ffb36b)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}
+p,li,.lead,.muted,.updated,.item p,.card p,.bottom-cta p,footer,.foot{color:#d5bfd7!important}
+.eyebrow,.meta,.section-head small,.discord-eyebrow{color:#ff9bba!important}
+.panel,.card,.bottom-cta,.note,.discord-community,.cookie-consent,.rbx-wall-card,article,.item,.notification,.empty-state{background:linear-gradient(145deg,#32183fcf,#1a102bdc)!important;border:1px solid #ff75b74d!important;box-shadow:0 16px 42px #05020c66,0 0 28px #f04e9b0d!important;color:#fff1f7!important;backdrop-filter:blur(14px)}
+.icon{background:#ff68ad24!important;color:#ff9fc9!important}
+.cta,.btn,.cookie-accept,.discord-join,.nav .request,.rbx-wall-card button{background:linear-gradient(110deg,#ff4f9e,#ff985b)!important;color:#210e2a!important;border:0!important;box-shadow:0 9px 26px #ff4f9e30!important}
+.cta:hover,.btn:hover,.discord-join:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.btn.secondary,.cookie-reject{background:#ffffff16!important;color:#ffe7f3!important;border:1px solid #ff91c755!important}
+input:not([type=checkbox]),textarea,select{background:#160e27!important;color:#fff1f7!important;border:1px solid #ff75b766!important}
+input::placeholder,textarea::placeholder{color:#bda4bf!important}
+.toggle:checked{background:#ff5ca7!important}
+.rowline,.item,.foot,footer{border-color:#ff75b733!important}
+.pill,.nav-count{background:#ff65a8!important;color:#210e2a!important}
+.discord-mark{background:#ff5ca7!important}
+footer a,.foot a{color:#ff9dca!important}
+#site-loader{background:linear-gradient(155deg,#170d2d,#4b1b50 52%,#ff8a69)!important}
+.loader-brand{color:#fff!important}.loader-brand span{color:#ff86bd!important}
+.loader-track{background:#ffffff30!important}.loader-track:after{background:linear-gradient(90deg,#ff4f9e,#ffb36b)!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+</style>
 </head><body><header class="shell"><a class="logo" href="/">RBX<span>CONDOS</span></a><nav class="nav"><a href="/requestor/">Requestor</a><a href="/settings/" aria-current="page">Settings</a><a href="/updates/" >What's new</a><a href="/notifications/" >Notifications</a></nav></header><main class="shell"><div class="eyebrow">Personalise your experience</div><h1>Settings.</h1><p class="lead">Choose how RBXCONDOS behaves on this device. Your preferences are saved locally in this browser.</p><section class="panel"><h2>Interface</h2><p class="muted">Control visual effects and interface preferences.</p><div class="rowline"><div><strong>Reduce animations</strong><small>Turn off decorative transitions and motion effects.</small></div><input class="toggle" id="motion" type="checkbox" role="switch"></div><div class="rowline"><div><strong>Show notification indicator</strong><small>Show the unread notification count in the navigation.</small></div><input class="toggle" id="badge" type="checkbox" role="switch" checked></div></section><section class="panel"><h2>Privacy</h2><p class="muted">These settings stay in this browser and are not sent to RBXCONDOS servers.</p><div class="rowline"><div><strong>Clear local preferences</strong><small>Reset your interface settings and notification read status.</small></div><button class="btn secondary" id="reset" type="button">Reset settings</button></div></section><p class="muted" id="saved" aria-live="polite">Changes are saved automatically.</p></main><footer class="shell">RBXCONDOS · Independent community project · Not affiliated with Roblox Corporation.</footer><script>
 (()=>{const key="rbx_settings";let s={reduceMotion:false,showBadge:true};try{s={...s,...JSON.parse(localStorage.getItem(key)||"{}")}}catch{}const motion=document.getElementById("motion"),badge=document.getElementById("badge"),saved=document.getElementById("saved");motion.checked=!!s.reduceMotion;badge.checked=s.showBadge!==false;function save(){s={reduceMotion:motion.checked,showBadge:badge.checked};localStorage.setItem(key,JSON.stringify(s));document.documentElement.classList.toggle("rbx-reduce-motion",s.reduceMotion);saved.textContent="Settings saved on this device."}motion.addEventListener("change",save);badge.addEventListener("change",save);document.getElementById("reset").addEventListener("click",()=>{localStorage.removeItem(key);localStorage.removeItem("rbx_notifications_read");motion.checked=false;badge.checked=true;save();saved.textContent="Settings and notification status have been reset."})})();
 </script><style>.rbx-reduce-motion *,html.rbx-reduce-motion *{animation:none!important;transition:none!important;scroll-behavior:auto!important}</style><script>(()=>{const link=document.querySelector('a[href="/notifications/"]');let s={},r=[];try{s=JSON.parse(localStorage.getItem("rbx_settings")||"{}");r=JSON.parse(localStorage.getItem("rbx_notifications_read")||"[]")}catch{}document.documentElement.classList.toggle("rbx-reduce-motion",!!s.reduceMotion);if(!link||s.showBadge===false)return;const ids=["settings-notifications-20261125","updates-page-20261125","requestor-cleanup-20261125"];const n=ids.filter(x=>!r.includes(x)).length;if(n){const b=document.createElement("span");b.className="nav-count";b.textContent=n;b.setAttribute("aria-label",n+" unread notifications");link.append(" ",b)}})();</script><style id="site-notification-badge-style">.nav-count{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 5px;border-radius:99px;background:#70476d;color:#fff;font-size:10px;line-height:1}.rbx-reduce-motion *,html.rbx-reduce-motion *{animation:none!important;transition:none!important;scroll-behavior:auto!important}</style></body></html>
