@@ -26,6 +26,7 @@ export default {
         "Hours per week": clean(data.hours, 40),
         "Availability": clean(data.availability, 500),
         "Previous experience": clean(data.experience, 1500),
+        "Skills": clean(data.skills, 300),
         "Moderation approach": clean(data.moderation, 1500),
         "Scenario: harassment": clean(data.scenarioHarassment, 1000),
         "Scenario: exploiting": clean(data.scenarioExploiting, 1000),
