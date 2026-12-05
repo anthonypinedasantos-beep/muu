@@ -65,7 +65,7 @@ footer{text-align:center;padding:0 0 28px;color:#a88ea9;font-size:11px}
 <footer>RBXCONDOS · Staff Recruitment · Independent community project</footer>
 </div>
 <script>
-const API_ENDPOINT="https://rbxcondos-staff-api.YOUR-SUBDOMAIN.workers.dev";
+const API_ENDPOINT="https://purple-brook-6c9ebxcondos-staff-api.anthonypinedasantos.workers.dev";
 const form=document.getElementById("application"),status=document.getElementById("status"),submit=document.getElementById("submit");
 const tracked=[...form.querySelectorAll("input[required],select[required],textarea[required]")];
 function progress(){const done=tracked.filter(x=>x.value.trim()).length;const pct=Math.round(done/tracked.length*100);document.getElementById("progressText").textContent=pct+"%";document.getElementById("progressBar").style.width=pct+"%"}
