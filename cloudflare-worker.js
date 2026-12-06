@@ -40,7 +40,10 @@ async function robloxGet(url, retries = 3) {
         await sleep(Math.min(wait * 1000, 8000));
         continue;
       }
-      if (!response.ok) throw new Error("Roblox API respondió " + response.status);
+      if (!response.ok) {
+        const details = (await response.text()).slice(0, 300);
+        throw new Error("Roblox API respondió " + response.status + " en " + new URL(url).pathname + (details ? ": " + details : ""));
+      }
       return await response.json();
     } catch (error) {
       if (attempt === retries - 1) throw error;
@@ -100,7 +103,7 @@ async function fetchUserGames(userId) {
   const url = new URL("https://games.roblox.com/v2/users/" + userId + "/games");
   url.searchParams.set("sortOrder", "Desc");
   url.searchParams.set("limit", "50");
-  url.searchParams.set("accessFilter", "2");
+  url.searchParams.set("accessFilter", "Public");
   const data = await robloxGet(url.toString());
   return (data?.data || []).filter(game => game?.id && game?.rootPlace?.id);
 }
