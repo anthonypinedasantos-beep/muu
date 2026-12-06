@@ -356,11 +356,6 @@ export default {
       }
     }
     if (request.method !== "POST") return json(request, { error: "Método no permitido." }, 405);
-    const origin = request.headers.get("Origin") || "";
-    const allowedOrigins = new Set([
-      "https://rbxcondos.xyz",
-      "https://www.rbxcondos.xyz"
-    ]);
     if (!allowedOrigins.has(origin)) return json(request, { error: "Origen no permitido." }, 403);
 
     // Per-IP rate limit: 5 requests per 60 seconds.
