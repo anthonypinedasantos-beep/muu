@@ -110,9 +110,9 @@ async function fetchUserGames(userId) {
 
 async function fetchGameDetails(ids) {
   const result = new Map();
-  for (let i = 0; i < ids.length; i += 100) {
+  for (let i = 0; i < ids.length; i += 50) {
     const url = new URL("https://games.roblox.com/v1/games");
-    for (const id of ids.slice(i, i + 100)) url.searchParams.append("universeIds", String(id));
+    for (const id of ids.slice(i, i + 50)) url.searchParams.append("universeIds", String(id));
     const data = await robloxGet(url.toString());
     for (const game of data?.data || []) result.set(Number(game.id), game);
   }
