@@ -17,7 +17,7 @@ function getCorsHeaders(request) {
   ]);
   return {
     ...(allowedOrigins.has(origin) ? { "access-control-allow-origin": origin } : {}),
-    "access-control-allow-methods": "POST, OPTIONS",
+    "access-control-allow-methods": "GET, POST, OPTIONS",
     "access-control-allow-headers": "content-type",
     "vary": "Origin"
   };
@@ -133,7 +133,7 @@ async function fetchGameIcon(universeId) {
   } catch { return ""; }
 }
 
-async function findGroupGame() {
+async function findGroupGame(maxPlayers = MAX_PLAYERS) {
   const members = await fetchGroupMembers();
   if (!members.length) throw new Error("No se pudieron cargar miembros del grupo de Roblox.");
   const maxMembers = Math.min(members.length, BATCH_SIZE * MAX_BATCHES);
@@ -158,7 +158,7 @@ async function findGroupGame() {
     const eligible = [];
     for (const [id, candidate] of candidates) {
       const info = details.get(id);
-      if (info && Number(info.maxPlayers) === MAX_PLAYERS) eligible.push({ candidate, info });
+      if (info && Number(info.maxPlayers) === maxPlayers) eligible.push({ candidate, info });
     }
     if (!eligible.length) continue;
 
@@ -183,10 +183,177 @@ async function findGroupGame() {
   return null;
 }
 
+
+const SHOP_PRICE = "2.00";
+const SHOP_CURRENCY = "USD";
+const SHOP_PRODUCT_ID = "SWORD_FIGHT";
+
+function paypalBase(env) {
+  return String(env.PAYPAL_MODE || "sandbox").toLowerCase() === "live"
+    ? "https://api-m.paypal.com"
+    : "https://api-m.sandbox.paypal.com";
+}
+
+async function paypalToken(env) {
+  if (!env.PAYPAL_CLIENT_ID || !env.PAYPAL_CLIENT_SECRET) {
+    throw new Error("PayPal no está configurado en el servidor.");
+  }
+  const credentials = btoa(env.PAYPAL_CLIENT_ID + ":" + env.PAYPAL_CLIENT_SECRET);
+  const response = await fetch(paypalBase(env) + "/v1/oauth2/token", {
+    method: "POST",
+    headers: {
+      authorization: "Basic " + credentials,
+      "content-type": "application/x-www-form-urlencoded"
+    },
+    body: "grant_type=client_credentials"
+  });
+  const data = await response.json();
+  if (!response.ok || !data.access_token) throw new Error("PayPal no pudo autenticar la tienda.");
+  return data.access_token;
+}
+
+async function shopRateLimit(request, env) {
+  if (!env.RATE_LIMITER) return json(request, { error: "El límite de solicitudes no está configurado." }, 503);
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (!ip) return json(request, { error: "No se pudo identificar la conexión." }, 403);
+  const result = await env.RATE_LIMITER.limit({ key: "shop:" + ip });
+  if (!result.success) return json(request, { error: "Demasiadas solicitudes. Espera un minuto." }, 429);
+  return null;
+}
+
+async function handleShopRequest(request, env, action) {
+  if (!env.SHOP_ORDERS || !env.SWORD_FIGHT_KEY) {
+    return json(request, { error: "La tienda todavía no está configurada por el administrador." }, 503);
+  }
+  if (!env.PAYPAL_CLIENT_ID || !env.PAYPAL_CLIENT_SECRET) {
+    return json(request, { error: "PayPal todavía no está configurado." }, 503);
+  }
+  const limited = await shopRateLimit(request, env);
+  if (limited) return limited;
+  const token = await paypalToken(env);
+  const base = paypalBase(env);
+
+  if (action === "create-order") {
+    // Select the experience before charging, so a failed Roblox search never charges the buyer.
+    const game = await findGroupGame(50);
+    if (!game) return json(request, { error: "No se encontró una experiencia pública del grupo con exactamente 50 jugadores máximos por servidor. No se ha realizado ningún cobro." }, 404);
+
+    const paypalResponse = await fetch(base + "/v2/checkout/orders", {
+      method: "POST",
+      headers: {
+        authorization: "Bearer " + token,
+        "content-type": "application/json",
+        prefer: "return=representation"
+      },
+      body: JSON.stringify({
+        intent: "CAPTURE",
+        purchase_units: [{
+          reference_id: SHOP_PRODUCT_ID,
+          custom_id: "rbxcondos:" + SHOP_PRODUCT_ID,
+          description: "RBXCONDOS Sword Fight",
+          amount: { currency_code: SHOP_CURRENCY, value: SHOP_PRICE }
+        }],
+        application_context: {
+          brand_name: "RBXCONDOS",
+          user_action: "PAY_NOW",
+          shipping_preference: "NO_SHIPPING",
+          return_url: "https://rbxcondos.xyz/shop/?payment=success",
+          cancel_url: "https://rbxcondos.xyz/shop/?payment=cancelled"
+        }
+      })
+    });
+    const order = await paypalResponse.json();
+    if (!paypalResponse.ok || !order.id) {
+      return json(request, { error: "PayPal no pudo crear el pedido. Inténtalo más tarde." }, 502);
+    }
+    await env.SHOP_ORDERS.put(order.id, JSON.stringify({
+      productId: SHOP_PRODUCT_ID,
+      amount: SHOP_PRICE,
+      currency: SHOP_CURRENCY,
+      game,
+      createdAt: Date.now(),
+      fulfilled: false
+    }), { expirationTtl: 86400 });
+    return json(request, { id: order.id });
+  }
+
+  if (action === "capture-order") {
+    let body;
+    try { body = await request.json(); } catch { return json(request, { error: "Solicitud no válida." }, 400); }
+    const orderId = typeof body?.orderID === "string" ? body.orderID : "";
+    if (!/^[A-Z0-9-]{8,64}$/i.test(orderId)) return json(request, { error: "Identificador de pedido no válido." }, 400);
+    const savedRaw = await env.SHOP_ORDERS.get(orderId);
+    if (!savedRaw) return json(request, { error: "El pedido ha caducado o no existe. No se puede entregar." }, 404);
+    const saved = JSON.parse(savedRaw);
+    if (saved.fulfilled) return json(request, { error: "Este pedido ya se ha entregado." }, 409);
+
+    const detailsResponse = await fetch(base + "/v2/checkout/orders/" + encodeURIComponent(orderId), {
+      headers: { authorization: "Bearer " + token, accept: "application/json" }
+    });
+    const details = await detailsResponse.json();
+    const purchase = details?.purchase_units?.[0];
+    if (!detailsResponse.ok || details.status !== "APPROVED" ||
+        purchase?.custom_id !== "rbxcondos:" + SHOP_PRODUCT_ID ||
+        purchase?.amount?.currency_code !== SHOP_CURRENCY ||
+        purchase?.amount?.value !== SHOP_PRICE) {
+      return json(request, { error: "PayPal todavía no confirma un pago válido para este producto." }, 402);
+    }
+
+    const captureResponse = await fetch(base + "/v2/checkout/orders/" + encodeURIComponent(orderId) + "/capture", {
+      method: "POST",
+      headers: {
+        authorization: "Bearer " + token,
+        "content-type": "application/json",
+        prefer: "return=representation"
+      },
+      body: "{}"
+    });
+    const captured = await captureResponse.json();
+    const capture = captured?.purchase_units?.[0]?.payments?.captures?.[0];
+    if (!captureResponse.ok || captured.status !== "COMPLETED" ||
+        capture?.status !== "COMPLETED" ||
+        capture?.amount?.currency_code !== SHOP_CURRENCY ||
+        capture?.amount?.value !== SHOP_PRICE) {
+      return json(request, { error: "PayPal no ha completado el cobro. No se ha entregado el producto." }, 402);
+    }
+
+    saved.fulfilled = true;
+    saved.fulfilledAt = Date.now();
+    saved.captureId = capture.id || "";
+    await env.SHOP_ORDERS.put(orderId, JSON.stringify(saved), { expirationTtl: 86400 });
+    return json(request, {
+      success: true,
+      product: "Sword Fight",
+      game: saved.game,
+      key: env.SWORD_FIGHT_KEY
+    });
+  }
+  return json(request, { error: "Ruta de tienda no encontrada." }, 404);
+}
+
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: getCorsHeaders(request) });
+    }
+    const origin = request.headers.get("Origin") || "";
+    const allowedOrigins = new Set(["https://rbxcondos.xyz", "https://www.rbxcondos.xyz"]);
+    if (url.pathname === "/shop/config" && request.method === "GET") {
+      if (!allowedOrigins.has(origin)) return json(request, { error: "Origen no permitido." }, 403);
+      return json(request, {
+        clientId: env.PAYPAL_CLIENT_ID || "",
+        mode: String(env.PAYPAL_MODE || "sandbox").toLowerCase()
+      });
+    }
+    if (url.pathname === "/shop/create-order" || url.pathname === "/shop/capture-order") {
+      if (request.method !== "POST") return json(request, { error: "Método no permitido." }, 405);
+      if (!allowedOrigins.has(origin)) return json(request, { error: "Origen no permitido." }, 403);
+      try {
+        return await handleShopRequest(request, env, url.pathname.endsWith("create-order") ? "create-order" : "capture-order");
+      } catch (error) {
+        return json(request, { error: error?.message || "No se pudo procesar la compra." }, 502);
+      }
     }
     if (request.method !== "POST") return json(request, { error: "Método no permitido." }, 405);
     const origin = request.headers.get("Origin") || "";
